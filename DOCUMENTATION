@@ -1,0 +1,85 @@
+Vulnerability Scanning Using Nessus Essentials :
+
+Overview :
+This project documents my hands-on experience with Nessus Essentials, a vulnerability assessment tool used to identify security weaknesses, misconfigurations, and potential vulnerabilities in systems and networks.
+The objective was to understand how vulnerability scanning works, configure Nessus, perform a basic scan, and analyze the generated results.
+
+Tools & Technologies :
+Kali Linux
+Nessus Essentials
+Mozilla Firefox
+Linux Terminal
+Network Configuration (NAT / Bridged Adapter)
+
+Steps Performed :
+
+1. Starting the Nessus Service
+
+Started the Nessus service using the terminal:
+
+sudo systemctl start nessusd
+
+This starts the Nessus daemon, allowing the web-based interface to become accessible.
+
+2. Network Configuration
+
+Configured the virtual machine's network adapter using either:
+
+NAT mode
+
+Bridged Adapter mode
+
+Checked the available network interfaces and identified the active IP address.
+
+ip address
+
+Used the active eth0 IP address or the loopback address (127.0.0.1), depending on the scanning setup.
+
+3. Network Connectivity Check
+
+Verified connectivity using:
+
+ping <target-ip>
+
+This helped confirm whether the selected target IP was reachable.
+
+4. Accessing the Nessus Interface
+
+Opened Firefox and navigated to:
+
+https://localhost:8834
+
+This provided access to the Nessus web interface.
+
+5. Creating a New Scan
+
+Navigated to New Scan.
+
+Selected an appropriate basic scan template.
+
+Configured the scan name and target IP address.
+
+Saved the scan configuration.
+
+6. Running the Scan
+
+Started the configured vulnerability scan and waited for Nessus to complete its assessment.
+
+7. Reviewing the Results
+
+After completion, accessed the scan results and reviewed the discovered vulnerabilities and their severity classifications.
+
+
+What I Learned :
+Through this exercise, I learned:
+How to start and manage the Nessus service in Kali Linux.
+How NAT and Bridged networking affect virtual machine connectivity.
+How to identify network interfaces and IP addresses.
+How to verify connectivity using ICMP ping.
+How to access and navigate the Nessus web interface.
+How to configure and execute a vulnerability scan.
+How vulnerability scanners identify and classify potential security issues.
+
+Conclusion :
+This practical exercise introduced me to the vulnerability assessment process and gave me experience using Nessus for basic network security scanning.
+It helped me understand how security professionals identify potential weaknesses in systems and why vulnerability assessment is an important part of cybersecurity.
