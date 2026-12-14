@@ -1,0 +1,104 @@
+Nessus Findings: Simple Fixes & Remediation Checklist
+
+This is a beginner-friendly checklist to use when reviewing the Nessus scans documented in VULNERABILITY_REPORT.md.
+
+Important: The screenshots show plugin-family labels, not the complete plugin findings. These are general hardening checks for the services named in the screenshots, not confirmed fixes for specific detected vulnerabilities. First open the Nessus plugin and read its evidence and solution.
+
+
+1. SSL / TLS
+
+Possible safe checks:
+-> Keep the operating system and applications updated.
+-> Prefer currently supported TLS versions (normally TLS 1.2 or TLS 1.3).
+-> Disable obsolete SSL/TLS protocols only after checking application compatibility.
+-> Use certificates that are valid, trusted, correctly named, and not expired.
+-> Remove weak cipher suites where the service supports doing so.
+
+Verify: Review the exact Nessus plugin, protocol, port, and detected configuration before changing the service.
+
+
+2. SSH
+
+Possible safe checks:
+-> Keep the SSH server package updated.
+-> Disable direct root login if it is not required.
+-> Prefer SSH keys over password authentication where practical.
+-> Use strong, unique credentials.
+-> Disable obsolete SSH algorithms only after checking client compatibility.
+-> Restrict SSH access to trusted networks or authorised users.
+
+Verify: Confirm that SSH is actually enabled and identify the affected host and port before changing its configuration. Keep an alternative access method available so you do not lock yourself out.
+
+
+3. HTTP / Web Services
+
+Possible safe checks:
+-> Update the web server and application.
+-> Remove unused web services and modules.
+-> Replace default credentials and remove unnecessary default pages.
+-> Use HTTPS for services that handle logins or sensitive information.
+-> Avoid exposing administrative interfaces to untrusted networks.
+-> Review server response headers and directory listing settings where relevant.
+
+Verify: A finding mentioning HTTP does not automatically mean the website is vulnerable. Read the plugin evidence first.
+
+
+4. SMB / Windows
+
+Possible safe checks:
+-> Install supported Windows security updates.
+-> Disable SMBv1 if it is not needed and the environment supports doing so.
+-> Restrict SMB access to trusted devices and networks.
+-> Use strong account passwords and appropriate access permissions.
+-> Avoid sharing folders more broadly than necessary.
+-> Review guest access and anonymous access settings.
+
+Verify: Do not disable SMB or change file-sharing settings blindly. Check whether the computer or organisation depends on them.
+
+
+5. DCE/RPC
+
+Possible safe checks:
+-> Restrict RPC-related access to trusted networks.
+-> Use host firewalls to limit unnecessary inbound connections.
+-> Keep Windows and related services updated.
+-> Disable unnecessary services only after confirming their purpose.
+
+Verify: Identify the exact RPC service, port, and plugin evidence before applying firewall rules.
+
+
+6. Port Scanner / Exposed Services
+
+Possible safe checks:
+-> Review which ports are listening.
+-> Stop services that are genuinely unnecessary.
+-> Restrict required services using host or network firewall rules.
+-> Avoid exposing administrative ports to public networks.
+-> Document which ports are intentionally open.
+
+Verify: An open port is not automatically a vulnerability. Confirm which application owns it and whether it is expected.
+
+
+7. General / Device Information
+
+Possible safe checks:
+-> Keep the operating system and installed software updated.
+-> Remove software and services that are no longer required.
+-> Review device configuration and access permissions.
+-> Record informational findings as part of the asset inventory.
+
+Verify: Informational findings often describe the target rather than identify a security weakness. Follow the plugin's actual solution, if one is provided.
+
+
+8. Remediation Priority
+
+Use the severity shown in the full Nessus finding, not the number of findings alone.
+
+-> Critical: Investigate and remediate urgently
+-> High: Prioritise remediation
+-> Medium: Plan and apply an appropriate fix
+-> Low: Review and address based on risk
+-> Info: Understand and document; not automatically a vulnerability
+
+
+Conclusion: Always verify full plugin details before applying fixes, and only make changes to systems you own or are authorised to administer.
