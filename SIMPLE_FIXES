@@ -1,11 +1,4 @@
-Nessus Findings: Simple Fixes & Remediation Checklist
-
-This is a beginner-friendly checklist to use when reviewing the Nessus scans documented in VULNERABILITY_REPORT.md.
-
-Important: The screenshots show plugin-family labels, not the complete plugin findings. These are general hardening checks for the services named in the screenshots, not confirmed fixes for specific detected vulnerabilities. First open the Nessus plugin and read its evidence and solution.
-
-
-1. SSL / TLS
+Nessus Findings: Simple Fixes & Remediation Checklist 
 
 Possible safe checks:
 -> Keep the operating system and applications updated.
